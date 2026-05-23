@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cà Phê Mộc - Tinh Hoa Đất Việt</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (cho tiêu đề) & Inter (cho văn bản) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome cho Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a37c64', // Primary brand color
+                            600: '#8c6b56',
+                            700: '#6b4f3f',
+                            800: '#4a362a', // Dark text/bg
+                            900: '#271c15',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles cho các hiệu ứng nhỏ */
+        .hero-pattern {
+            background-color: #271c15;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a362a' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-coffee-800 bg-coffee-50 antialiased selection:bg-coffee-500 selection:text-white">
+
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <span class="font-serif text-2xl font-bold text-coffee-800 tracking-tight">Cà Phê <span class="text-coffee-500">Mộc</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-coffee-700 hover:text-coffee-500 font-medium transition-colors">Về Chúng Tôi</a>
+                    <a href="#products" class="text-coffee-700 hover:text-coffee-500 font-medium transition-colors">Sản Phẩm</a>
+                    <a href="#testimonials" class="text-coffee-700 hover:text-coffee-500 font-medium transition-colors">Khách Hàng</a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#order" class="bg-coffee-500 hover:bg-coffee-600 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Đặt Mua Ngay
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-coffee-800 hover:text-coffee-500 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-coffee-100 absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-coffee-700 hover:text-coffee-500 hover:bg-coffee-50 rounded-md">Về Chúng Tôi</a>
+                <a href="#products" class="block px-3 py-2 text-base font-medium text-coffee-700 hover:text-coffee-500 hover:bg-coffee-50 rounded-md">Sản Phẩm</a>
+                <a href="#testimonials" class="block px-3 py-2 text-base font-medium text-coffee-700 hover:text-coffee-500 hover:bg-coffee-50 rounded-md">Khách Hàng</a>
+                <a href="#order" class="block px-3 py-2 text-base font-medium text-coffee-500 hover:text-coffee-600 hover:bg-coffee-50 rounded-md">Đặt Mua Ngay</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Coffee beans background" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-coffee-900/70 mix-blend-multiply"></div>
+            <!-- Gradient for smooth transition -->
+            <div class="absolute inset-0 bg-gradient-to-t from-coffee-50 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-coffee-500/20 text-coffee-100 border border-coffee-500/30 text-sm font-semibold tracking-wider mb-6 fade-in-up">100% CÀ PHÊ NGUYÊN CHẤT</span>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight fade-in-up delay-100">
+                Đánh Thức Giác Quan,<br/> Khởi Đầu Ngày Mới
+            </h1>
+            <p class="mt-4 text-xl text-coffee-100 max-w-2xl mx-auto mb-10 fade-in-up delay-200">
+                Hương vị cà phê Mộc đậm đà, được rang xay tỉ mỉ từ những hạt cà phê hảo hạng nhất vùng cao nguyên Việt Nam.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 fade-in-up delay-300">
+                <a href="#products" class="w-full sm:w-auto bg-coffee-500 hover:bg-coffee-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-lg hover:shadow-coffee-500/50 transform hover:-translate-y-1">
+                    Khám Phá Sản Phẩm
+                </a>
+                <a href="#about" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-4 rounded-full text-lg font-semibold transition-all">
+                    Tìm Hiểu Thêm
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-coffee-900 mb-4">Tại Sao Chọn Cà Phê Mộc?</h2>
+                <div class="w-24 h-1 bg-coffee-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Chúng tôi cam kết mang đến cho bạn trải nghiệm cà phê tuyệt vời nhất từ khâu chọn lọc đến khi thưởng thức.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="text-center p-6 rounded-2xl bg-coffee-50 hover:shadow-xl transition-shadow duration-300 border border-coffee-100">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm text-coffee-500 text-2xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-coffee-900">100% Sạch & Nguyên Chất</h3>
+                    <p class="text-gray-600">Không pha trộn, không hóa chất bảo quản. Giữ trọn hương vị nguyên bản của hạt cà phê.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center p-6 rounded-2xl bg-coffee-50 hover:shadow-xl transition-shadow duration-300 border border-coffee-100">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm text-coffee-500 text-2xl">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-coffee-900">Rang Xay Thủ Công</h3>
+                    <p class="text-gray-600">Kỹ thuật rang mộc độc quyền giúp hạt cà phê phát triển tối đa hương thơm và vị đậm đà.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center p-6 rounded-2xl bg-coffee-50 hover:shadow-xl transition-shadow duration-300 border border-coffee-100">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm text-coffee-500 text-2xl">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-coffee-900">Nguồn Gốc Rõ Ràng</h3>
+                    <p class="text-gray-600">Thu hoạch trực tiếp từ các nông trại đạt chuẩn tại Buôn Ma Thuột và Cầu Đất.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-20 bg-coffee-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-coffee-500 font-semibold tracking-wider uppercase text-sm">Hương Vị Đặc Trưng</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-coffee-900 mt-2 mb-4">Sản Phẩm Của Chúng Tôi</h2>
+                <div class="w-24 h-1 bg-coffee-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <!-- Placeholder using Placehold.co -->
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=600&q=80" alt="Robusta Blend" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-coffee-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            Best Seller
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-coffee-900 font-serif">Robusta Đậm Vị</h3>
+                                <p class="text-sm text-gray-500 mt-1">Phù hợp pha phin truyền thống</p>
+                            </div>
+                            <span class="text-xl font-bold text-coffee-500">150.000đ</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Vị đắng đậm đà, hậu vị ngọt nhẹ, lượng caffeine cao giúp bạn tỉnh táo suốt ngày dài.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500"><i class="fa-solid fa-weight-hanging mr-2"></i>500g</span>
+                            <button onclick="document.getElementById('order').scrollIntoView(); document.getElementById('product-select').value='robusta'" class="text-coffee-500 hover:text-white border border-coffee-500 hover:bg-coffee-500 px-4 py-2 rounded-lg font-medium transition-colors">
+                                Mua Ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Arabica Cao Cấp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-coffee-900 font-serif">Arabica Cầu Đất</h3>
+                                <p class="text-sm text-gray-500 mt-1">Phù hợp pha máy, Pour Over</p>
+                            </div>
+                            <span class="text-xl font-bold text-coffee-500">220.000đ</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Hương thơm quyến rũ, vị chua thanh nhẹ nhàng xen lẫn vị ngọt hoa quả tự nhiên.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500"><i class="fa-solid fa-weight-hanging mr-2"></i>500g</span>
+                            <button onclick="document.getElementById('order').scrollIntoView(); document.getElementById('product-select').value='arabica'" class="text-coffee-500 hover:text-white border border-coffee-500 hover:bg-coffee-500 px-4 py-2 rounded-lg font-medium transition-colors">
+                                Mua Ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=600&q=80" alt="Moka Blend" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-coffee-900 font-serif">Mộc Special Blend</h3>
+                                <p class="text-sm text-gray-500 mt-1">Sự kết hợp hoàn hảo</p>
+                            </div>
+                            <span class="text-xl font-bold text-coffee-500">180.000đ</span>
+                        </div>
+                        <p class="text-gray-600 mb-6 line-clamp-2">Tỷ lệ vàng giữa Robusta và Arabica tạo nên hương vị cân bằng, vừa đậm đà vừa thơm lừng.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500"><i class="fa-solid fa-weight-hanging mr-2"></i>500g</span>
+                            <button onclick="document.getElementById('order').scrollIntoView(); document.getElementById('product-select').value='blend'" class="text-coffee-500 hover:text-white border border-coffee-500 hover:bg-coffee-500 px-4 py-2 rounded-lg font-medium transition-colors">
+                                Mua Ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative hero-pattern flex items-center justify-center">
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <i class="fa-solid fa-quote-left text-4xl text-coffee-500 mb-6 opacity-50"></i>
+            <h2 class="text-2xl md:text-4xl font-serif text-white leading-relaxed mb-6">
+                "Cà phê không phải là một thức uống, nó là một trải nghiệm. Một sự kết nối giữa con người với đất trời."
+            </h2>
+            <p class="text-coffee-300 text-lg uppercase tracking-widest">- Nhà sáng lập Cà Phê Mộc -</p>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-coffee-900 mb-4">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+                <div class="w-24 h-1 bg-coffee-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-coffee-50 p-8 rounded-2xl relative">
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"Từ ngày chuyển sang dùng Cà phê Mộc, tôi không thể uống loại nào khác nữa. Vị cà phê rất thực, rất mộc mạc mà lại lôi cuốn. Giao hàng cũng rất nhanh."</p>
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/100x100/d2bab0/ffffff?text=A" alt="Avatar" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-coffee-900">Anh Tuấn</h4>
+                            <p class="text-sm text-gray-500">Khách hàng thân thiết</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-coffee-50 p-8 rounded-2xl relative">
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"Gói Arabica Cầu Đất thật sự ấn tượng. Hương thơm lan tỏa khắp phòng mỗi sáng. Đóng gói đẹp mắt, rất thích hợp làm quà biếu."</p>
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/100x100/a37c64/ffffff?text=L" alt="Avatar" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-coffee-900">Chị Linh</h4>
+                            <p class="text-sm text-gray-500">Chủ quán Cafe, Hà Nội</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-coffee-50 p-8 rounded-2xl relative">
+                    <div class="text-yellow-400 mb-4 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-6">"Special Blend là chân ái! Pha phin hay pha máy đều ngon. Độ đậm vừa phải, không bị gắt. Ủng hộ shop dài dài."</p>
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/100x100/6b4f3f/ffffff?text=M" alt="Avatar" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-coffee-900">Minh Hoàng</h4>
+                            <p class="text-sm text-gray-500">Nhân viên văn phòng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="py-20 bg-coffee-800 text-white relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-coffee-700 rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-coffee-900 rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white text-coffee-900 rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Form Info -->
+                <div class="md:w-2/5 bg-coffee-500 text-white p-10 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-3xl font-serif font-bold mb-4">Đặt Hàng Ngay</h3>
+                        <p class="mb-8 text-coffee-100">Điền thông tin để nhận cà phê rang mới nhất gửi thẳng đến cửa nhà bạn.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-truck-fast mt-1 mr-3 text-coffee-200"></i>
+                                <div>
+                                    <h4 class="font-bold">Giao hàng toàn quốc</h4>
+                                    <p class="text-sm text-coffee-200">Miễn phí ship cho đơn từ 2kg</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fa-solid fa-money-bill-wave mt-1 mr-3 text-coffee-200"></i>
+                                <div>
+                                    <h4 class="font-bold">Thanh toán khi nhận hàng</h4>
+                                    <p class="text-sm text-coffee-200">Kiểm tra hàng trước khi thanh toán</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                        <p class="text-sm text-coffee-200">Hotline hỗ trợ:</p>
+                        <p class="text-2xl font-bold">0123.456.789</p>
+                    </div>
+                </div>
+
+                <!-- Form Inputs -->
+                <div class="md:w-3/5 p-10">
+                    <form id="orderForm" onsubmit="submitForm(event)">
+                        <div class="mb-5">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Họ và tên *</label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all">
+                        </div>
+                        <div class="mb-5">
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại *</label>
+                            <input type="tel" id="phone" required pattern="[0-9]{10,11}" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all">
+                        </div>
+                        <div class="mb-5">
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Địa chỉ nhận hàng *</label>
+                            <input type="text" id="address" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label for="product-select" class="block text-sm font-medium text-gray-700 mb-1">Sản phẩm</label>
+                                <select id="product-select" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all bg-white">
+                                    <option value="robusta">Robusta Đậm Vị (150k)</option>
+                                    <option value="arabica">Arabica Cầu Đất (220k)</option>
+                                    <option value="blend">Mộc Special Blend (180k)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="quantity" class="block text-sm font-medium text-gray-700 mb-1">Số lượng (Gói 500g)</label>
+                                <input type="number" id="quantity" min="1" value="1" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-coffee-500 focus:border-coffee-500 outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-coffee-800 hover:bg-coffee-900 text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                            Xác Nhận Đặt Hàng
+                        </button>
+                    </form>
+                    
+                    <!-- Success Message (Hidden) -->
+                    <div id="successMessage" class="hidden mt-4 p-4 bg-green-50 text-green-700 rounded-lg border border-green-200 flex items-center">
+                        <i class="fa-solid fa-circle-check text-xl mr-2"></i>
+                        <div>
+                            <p class="font-bold">Đặt hàng thành công!</p>
+                            <p class="text-sm">Chúng tôi sẽ gọi lại cho bạn để xác nhận đơn hàng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-coffee-900 text-coffee-200 py-12 border-t border-coffee-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Info -->
+                <div class="md:col-span-2">
+                    <span class="font-serif text-2xl font-bold text-white tracking-tight mb-4 block">Cà Phê <span class="text-coffee-500">Mộc</span></span>
+                    <p class="text-sm mb-6 max-w-sm">Lan tỏa hương vị cà phê mộc mạc, nguyên bản từ những hạt cà phê Việt Nam chất lượng nhất đến tận tay người thưởng thức.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-coffee-800 flex items-center justify-center hover:bg-coffee-500 hover:text-white transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-coffee-800 flex items-center justify-center hover:bg-coffee-500 hover:text-white transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-coffee-800 flex items-center justify-center hover:bg-coffee-500 hover:text-white transition-colors">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Chính Sách</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Chính sách vận chuyển</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Bảo mật thông tin</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Liên Hệ</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 mr-2 text-coffee-500"></i>
+                            <span>123 Đường Cà Phê, Quận 1, TP. Hồ Chí Minh</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone mr-2 text-coffee-500"></i>
+                            <span>0123 456 789</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope mr-2 text-coffee-500"></i>
+                            <span>hello@caphemoc.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-coffee-800 mt-12 pt-8 text-sm text-center">
+                <p>&copy; 2024 Cà Phê Mộc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Xử lý Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Đóng mobile menu khi click vào link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Xử lý hiệu ứng Header khi scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.classList.replace('bg-white/90', 'bg-white');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.replace('bg-white', 'bg-white/90');
+            }
+        });
+
+        // Xử lý Submit Form Đặt hàng
+        function submitForm(event) {
+            event.preventDefault(); // Ngăn chặn form tải lại trang
+            
+            // Lấy nút submit
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            
+            // Trạng thái đang xử lý
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Đang xử lý...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75');
+
+            // Giả lập gọi API gửi dữ liệu (delay 1.5s)
+            setTimeout(() => {
+                // Hiển thị thông báo thành công
+                document.getElementById('successMessage').classList.remove('hidden');
+                
+                // Reset form
+                document.getElementById('orderForm').reset();
+                
+                // Trả lại trạng thái nút
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75');
+
+                // Ẩn thông báo sau 5 giây
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        }
+
+        // Đơn giản hóa việc thêm animation khi cuộn tới
+        // Sử dụng Intersection Observer để trigger animations
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Thêm class 'opacity-0' cho các thẻ section để chuẩn bị animate
+            document.querySelectorAll('section:not(:first-of-type)').forEach((section) => {
+               // Có thể thêm logic phức tạp hơn ở đây nếu muốn từng element animate riêng biệt
+               // Hiện tại sử dụng animate có sẵn trong CSS class 'fade-in-up' cho hero section
+            });
+        });
+    </script>
+</body>
+</html>
